@@ -1,0 +1,137 @@
+/* The showcase laid out the way the Blindsided features site is, on a white
+   page so the films' light theme sits on it without a dark frame. The two
+   fonts are the imba website's, kept in fonts/. */
+@font-face {
+  font-family: 'Archivo Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  src: url(fonts/archivo-latin-wdth-normal.e3a28eade2.woff2) format('woff2-variations');
+}
+@font-face {
+  font-family: 'Silkscreen';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url(fonts/silkscreen-latin-400-normal.e6c72ea470.woff2) format('woff2');
+}
+
+:root {
+  --page: #ffffff;
+  --panel: #faf8f5;
+  --band: #f3f0ea;
+  --line: #e2ded6;
+  --ink: #17151d;
+  --muted: #4b4659;
+  --dim: #6c667d;
+  --signal: #d9480f;
+  --sans: 'Archivo Variable', 'Archivo', system-ui, sans-serif;
+  --pixel: 'Silkscreen', ui-monospace, monospace;
+  --gutter: clamp(16px, 5vw, 64px);
+  color-scheme: light;
+}
+
+* { box-sizing: border-box; }
+html { background: var(--page); }
+body { margin: 0; background: var(--page); color: var(--ink); font-family: var(--sans); font-size: 17px; line-height: 1.5; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+a { color: inherit; }
+button { font: inherit; color: inherit; }
+
+.page { max-width: 1320px; margin: 0 auto; padding: 40px var(--gutter) 56px; }
+.top { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.brand { min-width: 0; overflow: hidden; text-overflow: ellipsis; font-family: var(--pixel); font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: var(--signal); text-decoration: none; white-space: nowrap; }
+.tabs { display: flex; gap: 4px; }
+.tabs a { font-size: 14px; font-weight: 650; color: var(--dim); text-decoration: none; padding: 5px 13px; border: 1px solid transparent; border-radius: 999px; white-space: nowrap; transition: color .2s, border-color .2s; }
+.tabs a:hover { color: var(--ink); }
+.tabs a[data-on] { color: var(--ink); border-color: var(--line); background: var(--panel); }
+
+.kicker { margin: 28px 0 0; font-family: var(--pixel); font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--dim); }
+h1 { margin: 22px 0 6px; font-size: clamp(30px, 5vw, 48px); line-height: 1.05; font-weight: 800; font-stretch: 112%; letter-spacing: -.01em; }
+.kicker + h1 { margin-top: 6px; }
+.covers { margin: 0; color: var(--muted); font-size: 16px; }
+
+/* One film to a row: the film on one side, its words on the other, swapping
+   sides down the page. */
+.feature { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 36px; align-items: center; padding: 36px 0; border-top: 1px dashed var(--line); scroll-margin-top: 16px; }
+.feature:nth-of-type(even) { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); }
+.feature:nth-of-type(even) .film { order: 2; }
+.tag { display: flex; gap: 12px; align-items: baseline; font-family: var(--pixel); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--signal); white-space: nowrap; }
+.tag span { color: var(--dim); }
+.feature h3 { margin: 8px 0 10px; font-size: clamp(21px, 2.4vw, 28px); line-height: 1.15; font-weight: 750; font-stretch: 106%; }
+.feature p { margin: 0; color: var(--muted); }
+
+/* A group's page: each feature opens under its own heading and film count. */
+.area { scroll-margin-top: 16px; }
+.area-head { display: flex; align-items: baseline; gap: 14px; margin-top: 48px; padding-top: 22px; border-top: 1px solid var(--line); }
+.area-head h2 { margin: 0; font-size: clamp(26px, 3.4vw, 36px); line-height: 1.1; font-weight: 800; font-stretch: 112%; }
+.area-head span { white-space: nowrap; color: var(--dim); font-size: 14px; }
+.area .feature:first-of-type { margin-top: 12px; }
+
+.film { margin: 0; min-width: 0; }
+.film video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: var(--band); border: 1px solid var(--line); border-radius: 8px; }
+/* The phone cut is a whole phone screen: it keeps to most of the screen's
+   height. */
+.film[data-cut='phone'] video { width: min(100%, calc(72svh * 390 / 844)); aspect-ratio: 390 / 844; margin: 0 auto; }
+
+/* The film's steps in order, a line drawn through their marks. The step on
+   screen is lit, and pressing one plays the film from there. */
+.steps { list-style: none; margin: 18px 0 0; padding: 0; position: relative; }
+.steps::before { content: ""; position: absolute; left: 4px; top: 14px; bottom: 14px; width: 1px; background: var(--line); }
+.steps button { position: relative; display: flex; align-items: baseline; gap: 12px; width: 100%; min-height: 30px; padding: 4px 0 4px 22px; border: 0; background: transparent; color: var(--muted); font-size: 15px; text-align: left; cursor: pointer; }
+.steps button::before { content: ""; position: absolute; left: 0; top: 50%; width: 9px; height: 9px; margin-top: -4.5px; border-radius: 50%; background: var(--page); border: 1px solid var(--dim); }
+.steps button span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.steps button em { margin-left: auto; font-style: normal; font-size: 13px; color: var(--dim); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.steps button:hover { color: var(--ink); }
+.steps .past button { color: var(--ink); }
+.steps .past button::before { background: var(--dim); }
+.steps .now button { color: var(--ink); font-weight: 700; }
+.steps .now button::before { background: var(--signal); border-color: var(--signal); }
+
+/* The front page: every feature in a table under its group, each opening its
+   place on the group's page. */
+.features { width: 100%; margin-top: 28px; border-collapse: separate; border-spacing: 0; border: 1px solid var(--line); border-radius: 10px; background: var(--panel); overflow: hidden; }
+.features thead th { text-align: left; padding: 12px 20px; font-size: 13px; font-weight: 650; color: var(--dim); }
+.features thead th:last-child { text-align: right; }
+.features td { padding: 12px 20px; color: var(--muted); vertical-align: middle; }
+.features tr + tr td { border-top: 1px dashed var(--line); }
+.features tbody, .features tr { scroll-margin-top: 16px; }
+.features .group th { text-align: left; padding: 13px 20px; border-top: 1px solid var(--line); background: var(--band); font-weight: 400; line-height: 20px; }
+.features .group a { font-family: var(--pixel); font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: var(--signal); text-decoration: none; white-space: nowrap; }
+.features .group a:hover { text-decoration: underline; }
+.features .group .number { margin-right: 12px; color: var(--dim); }
+.features .group .total { float: right; white-space: nowrap; color: var(--dim); font-size: 14px; }
+.features .name a { display: flex; align-items: center; gap: 16px; text-decoration: none; font-size: 19px; font-weight: 750; font-stretch: 106%; color: var(--ink); white-space: nowrap; }
+.features .name a:hover span { color: var(--signal); }
+.features .name img { display: block; flex: none; width: 128px; height: auto; border: 1px solid var(--line); border-radius: 5px; }
+.features .count { white-space: nowrap; color: var(--dim); font-size: 14px; text-align: right; }
+.features tr:target td { background: var(--band); }
+
+.note { margin: 28px 0 0; color: var(--dim); font-size: 14px; }
+
+@media (max-width: 899px) {
+  .feature, .feature:nth-of-type(even) { grid-template-columns: minmax(0, 1fr); gap: 16px; padding: 28px 0; }
+  .feature:nth-of-type(even) .film { order: 0; }
+}
+@media (max-width: 699px) {
+  body { font-size: 16px; }
+  .page { padding-top: 24px; }
+  .tabs a { padding: 4px 10px; font-size: 13px; }
+  .steps button { font-size: 14px; }
+  /* On a phone each feature is one line: picture, name, count. */
+  .features thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .features td.idea { display: none; }
+  .features td { padding: 10px 14px; }
+  .features .group th { padding: 12px 14px; }
+  .features .group a { font-size: 12px; }
+  .features .group .number { margin-right: 8px; }
+  .features .group .total { font-size: 13px; }
+  .features .name a { gap: 12px; font-size: 16px; }
+  .features .name span { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+  .features .name img { width: 72px; }
+  .features .count { font-size: 13px; }
+  .area-head { margin-top: 36px; padding-top: 18px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tabs a { transition: none; }
+}
